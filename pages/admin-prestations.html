@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestion des prestations - Robopic</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="page-header">
+  <a href="../index.html" class="logo">Robopic</a>
+  <a href="#" onclick="seDeconnecter(); window.location.href='espace-pro.html';" style="color: var(--text-light); text-decoration: none;">Se déconnecter</a>
+</header>
+
+<main class="page-content">
+  <a href="../index.html" class="retour">&larr; Retour au site</a>
+
+  <h1>Publier une prestation réalisée</h1>
+  <p>Une fois une prestation payée et terminée, ajoutez-la ici pour qu'elle apparaisse automatiquement dans le menu "Blog" du site.</p>
+
+  <div style="background: var(--bg-darker); border: 1px solid rgba(79,209,197,0.2); border-radius: 14px; padding: 2rem; margin-bottom: 2rem;">
+    <label style="display:block; margin-bottom:0.4rem; font-weight:600;">Titre de la prestation</label>
+    <input type="text" id="titre" style="width:100%; padding:0.7rem; border-radius:8px; border:1px solid rgba(79,209,197,0.3); background:var(--bg-dark); color:var(--text-light); margin-bottom:1rem;" placeholder="Ex : Réparation carte portail - Maison M.">
+
+    <label style="display:block; margin-bottom:0.4rem; font-weight:600;">Description courte</label>
+    <textarea id="description" style="width:100%; padding:0.7rem; border-radius:8px; border:1px solid rgba(79,209,197,0.3); background:var(--bg-dark); color:var(--text-light); min-height:100px; margin-bottom:1rem;" placeholder="Détails de l'intervention réalisée..."></textarea>
+
+    <label style="display:block; margin-bottom:0.4rem; font-weight:600;">Lien vers la page de détail (optionnel)</label>
+    <input type="text" id="href" style="width:100%; padding:0.7rem; border-radius:8px; border:1px solid rgba(79,209,197,0.3); background:var(--bg-dark); color:var(--text-light); margin-bottom:1rem;" placeholder="Ex : reparation-portail.html">
+
+    <button class="cta" style="width:100%; text-align:center;" onclick="ajouterPrestation()">Publier la prestation</button>
+  </div>
+
+  <div style="background: var(--bg-darker); border: 1px solid rgba(79,209,197,0.2); border-radius: 14px; padding: 2rem; margin-bottom: 2rem;">
+    <h1 style="font-size:1.4rem;">Prestations publiées</h1>
+    <ul id="liste-prestations" style="list-style:none; margin-top:1rem;"></ul>
+  </div>
+
+  <div style="background: var(--bg-darker); border: 1px solid rgba(79,209,197,0.2); border-radius: 14px; padding: 2rem;">
+    <h1 style="font-size:1.4rem;">Changer le mot de passe</h1>
+    <label style="display:block; margin:1rem 0 0.4rem; font-weight:600;">Mot de passe actuel</label>
+    <input type="password" id="ancien-mdp" style="width:100%; padding:0.7rem; border-radius:8px; border:1px solid rgba(79,209,197,0.3); background:var(--bg-dark); color:var(--text-light);">
+
+    <label style="display:block; margin:1rem 0 0.4rem; font-weight:600;">Nouveau mot de passe</label>
+    <input type="password" id="nouveau-mdp" style="width:100%; padding:0.7rem; border-radius:8px; border:1px solid rgba(79,209,197,0.3); background:var(--bg-dark); color:var(--text-light);">
+
+    <button class="cta" style="width:100%; text-align:center; margin-top:1rem;" onclick="modifierMotDePasse()">Mettre à jour le mot de passe</button>
+    <p id="message-mdp" style="margin-top:1rem; display:none;"></p>
+  </div>
+</main>
+
+<script src="../js/auth.js"></script>
+<script>
+  protegerPage('espace-pro.html');
+
+  function chargerPrestations() {
+    try {
+      return JSON.parse(localStorage.getItem('prestations')) || [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function sauvegarderPrestations(prestations) {
+    localStorage.setItem('prestations', JSON.stringify(prestations));
+  }
+
+  function afficherListe() {
+    const prestations = chargerPrestations();
+    const ul = document.getElementById('liste-prestations');
+    ul.innerHTML = '';
+
+    if (prestations.length === 0) {
+      ul.innerHTML = '<li style="color: var(--text-muted); font-style: italic;">Aucune prestation publiée pour le moment.</li>';
+      return;
+    }
+
+    prestations.forEach((p, index) => {
+      const li = document.createElement('li');
+      li.style.background = 'var(--bg-dark)';
+      li.style.border = '1px solid rgba(79,209,197,0.15)';
+      li.style.borderRadius = '8px';
+      li.style.padding = '0.8rem 1rem';
+      li.style.marginBottom = '0.6rem';
+      li.style.display = 'flex';
+      li.style.justifyContent = 'space-between';
+      li.style.alignItems = 'center';
+      li.style.gap = '1rem';
+
+      const infos = document.createElement('div');
+      infos.innerHTML = `<div style="font-weight:600; color:var(--teal-light);">${p.titre}</div><div style="color:var(--text-muted); font-size:0.85rem;">${p.description || ''}</div>`;
+
+      const btnSupprimer = document.createElement('button');
+      btnSupprimer.textContent = 'Supprimer';
+      btnSupprimer.style.background = 'linear-gradient(135deg, #b3392f, #e0604f)';
+      btnSupprimer.style.color = 'white';
+      btnSupprimer.style.border = 'none';
+      btnSupprimer.style.borderRadius = '8px';
+      btnSupprimer.style.padding = '0.5rem 0.9rem';
+      btnSupprimer.style.cursor = 'pointer';
+      btnSupprimer.onclick = () => supprimerPrestation(index);
+
+      li.appendChild(infos);
+      li.appendChild(btnSupprimer);
+      ul.appendChild(li);
+    });
+  }
+
+  function ajouterPrestation() {
+    const titre = document.getElementById('titre').value.trim();
+    const description = document.getElementById('description').value.trim();
+    const href = document.getElementById('href').value.trim();
+
+    if (!titre) {
+      alert('Le titre est obligatoire.');
+      return;
+    }
+
+    const prestations = chargerPrestations();
+    prestations.push({ titre, description, href: href || '#' });
+    sauvegarderPrestations(prestations);
+
+    document.getElementById('titre').value = '';
+    document.getElementById('description').value = '';
+    document.getElementById('href').value = '';
+
+    afficherListe();
+  }
+
+  function supprimerPrestation(index) {
+    const prestations = chargerPrestations();
+    prestations.splice(index, 1);
+    sauvegarderPrestations(prestations);
+    afficherListe();
+  }
+
+  function modifierMotDePasse() {
+    const ancien = document.getElementById('ancien-mdp').value;
+    const nouveau = document.getElementById('nouveau-mdp').value;
+    const message = document.getElementById('message-mdp');
+
+    if (!nouveau || nouveau.length < 4) {
+      message.textContent = 'Le nouveau mot de passe doit contenir au moins 4 caractères.';
+      message.style.color = '#ff8a7a';
+      message.style.display = 'block';
+      return;
+    }
+
+    if (changerMotDePasse(ancien, nouveau)) {
+      message.textContent = 'Mot de passe mis à jour avec succès.';
+      message.style.color = 'var(--teal-light)';
+      message.style.display = 'block';
+      document.getElementById('ancien-mdp').value = '';
+      document.getElementById('nouveau-mdp').value = '';
+    } else {
+      message.textContent = 'Mot de passe actuel incorrect.';
+      message.style.color = '#ff8a7a';
+      message.style.display = 'block';
+    }
+  }
+
+  afficherListe();
+</script>
+
+</body>
+</html>

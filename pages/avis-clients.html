@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avis Clients - Robopic</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="page-header">
+    <a href="../index.html" class="logo">Robopic</a>
+    <a href="../index.html" class="retour">◄ Retour accueil</a>
+</header>
+
+<main class="page-content">
+    <h1>Avis Clients</h1>
+    <p>Découvrez les retours de nos clients ou partagez votre expérience avec notre atelier.</p>
+
+    <div class="login-box" style="max-width: 100%; margin: 2rem 0; text-align: left;">
+        <h2 style="text-align: center; margin-bottom: 15px;">✍️ Laisser un avis</h2>
+        
+        <div style="margin-bottom: 12px;">
+            <label>Votre Nom / Pseudo :</label>
+            <input type="text" id="client-name" placeholder="Ex: Jean D.">
+        </div>
+
+        <div style="margin-bottom: 12px;">
+            <label>Note globale :</label>
+            <select id="client-note" style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid rgba(79, 209, 197, 0.3); background: var(--bg-dark); color: var(--text-light); font-size: 1rem;">
+                <option value="5">★★★★★ (5/5 Excellent)</option>
+                <option value="4">★★★★☆ (4/5 Très bon)</option>
+                <option value="3">★★★☆☆ (3/5 Moyen)</option>
+                <option value="2">★★☆☆☆ (2/5 Mauvais)</option>
+                <option value="1">★☆☆☆☆ (1/5 Très mauvais)</option>
+            </select>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Votre commentaire :</label>
+            <textarea id="client-comment" rows="3" style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid rgba(79, 209, 197, 0.3); background: var(--bg-dark); color: var(--text-light); font-size: 1rem; font-family: inherit;" placeholder="Racontez votre expérience..."></textarea>
+        </div>
+
+        <button onclick="submitClientAvis()" style="width: 100%; font-weight: bold;">Envoyer mon avis</button>
+    </div>
+
+    <h2>💬 Commentaires récents</h2>
+    <div id="comments-container" style="margin-top: 15px;">
+        </div>
+</main>
+
+<script>
+    // Code JavaScript spécifique pour la page d'avis
+    function submitClientAvis() {
+        const name = document.getElementById('client-name').value;
+        const note = document.getElementById('client-note').value;
+        const comment = document.getElementById('client-comment').value;
+
+        if (name === "" || comment === "") {
+            alert("Vevillez remplir votre nom et votre commentaire.");
+            return;
+        }
+
+        let avisList = JSON.parse(localStorage.getItem('avis_list')) || [];
+        avisList.unshift({ name: name, note: note, comment: comment });
+        localStorage.setItem('avis_list', JSON.stringify(avisList));
+
+        // Reset champs
+        document.getElementById('client-name').value = "";
+        document.getElementById('client-comment').value = "";
+
+        alert("Merci ! Votre avis a été enregistré.");
+        renderAvisPage();
+    }
+
+    function renderAvisPage() {
+        const container = document.getElementById('comments-container');
+        if (!container) return;
+
+        const list = JSON.parse(localStorage.getItem('avis_list')) || [];
+        if (list.length === 0) {
+            container.innerHTML = "<p style='color:var(--text-muted); font-style:italic;'>Aucun commentaire pour le moment. Soyez le premier à donner votre avis !</p>";
+            return;
+        }
+
+        let html = "";
+        list.forEach(item => {
+            let etoiles = "★".repeat(item.note) + "☆".repeat(5 - item.note);
+            html += `
+                <div style="background:var(--bg-darker); border:1px solid rgba(79,209,197,0.15); padding:15px; border-radius:10px; margin-bottom:15px;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                        <strong style="color:var(--text-light);">${item.name}</strong>
+                        <span style="color:#f2b441;">${etoiles}</span>
+                    </div>
+                    <p style="color:var(--text-muted); font-size:0.95rem; margin:0; white-space:pre-wrap;">${item.comment}</p>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    }
+
+    document.addEventListener("DOMContentLoaded", renderAvisPage);
+</script>
+</body>
+</html>

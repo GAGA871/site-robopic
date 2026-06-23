@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robopic - Réparation de cartes électroniques</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* --- STYLES DES NOUVELLES SECTIONS --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        /* Étapes de fonctionnement */
+        .step-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(79, 209, 197, 0.1);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            position: relative;
+        }
+        .step-number {
+            background: var(--teal);
+            color: #fff;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: 0 auto 15px auto;
+        }
+
+        /* FAQ Accordéon */
+        .faq-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(79, 209, 197, 0.1);
+            border-radius: 8px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+        .faq-question {
+            padding: 18px 20px;
+            font-weight: bold;
+            color: var(--teal-light);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: var(--text-muted);
+            line-height: 1.6;
+            text-align: left;
+        }
+        .faq-item.active .faq-answer {
+            padding: 0 20px 18px 20px;
+            max-height: 300px;
+        }
+        .faq-toggle-icon {
+            transition: transform 0.3s;
+        }
+        .faq-item.active .faq-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Bouton Flottant WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: #fff;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            z-index: 1000;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #128c7e;
+        }
+
+        /* Footer */
+        .footer-socials {
+            margin-top: 25px;
+        }
+        .footer-socials a {
+            color: var(--teal-light);
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .footer-socials a i {
+            font-size: 1.5rem;
+        }
+        .footer-socials a:hover {
+            color: var(--accent-services);
+            transform: translateY(-3px);
+            text-shadow: 0 0 8px var(--accent-services);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">Robopic</a>
+  <nav>
+    <ul>
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#processus">Comment ça marche ?</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#devis-contact">Contact & Devis</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="accueil">
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1>Réparation de cartes électroniques</h1>
+            <p>Diagnostic, dessoudage, réparation et remise en état de vos cartes électroniques par des experts passionnés.</p>
+            <a href="#services" class="hero-btn" style="margin-top: 20px; display: inline-block;">Découvrir nos services</a>
+        </div>
+        <div class="hero-image">
+            <img src="images/hero.jpg" alt="Réparation électronique">
+        </div>
+    </div>
+</section>
+
+<section class="page-content" style="max-width: 1100px; margin: 50px auto 20px auto; padding: 0 20px; text-align: center;">
+    <h2 style="color: #fff; font-size: 1.8rem;">Pourquoi choisir la réparation ?</h2>
+    <div class="grid-3">
+        <div class="step-card">
+            <i class="fas fa-wallet" style="font-size: 2.5rem; color: var(--teal-light); margin-bottom: 15px;"></i>
+            <h3 style="color: #fff; margin-bottom: 10px;">Grosses Économies</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">Une réparation en atelier coûte généralement 3 à 5 fois moins cher que l'achat d'un bloc ou automatisme neuf chez le constructeur.</p>
+        </div>
+        <div class="step-card">
+            <i class="fas fa-leaf" style="font-size: 2.5rem; color: #25d366; margin-bottom: 15px;"></i>
+            <h3 style="color: #fff; margin-bottom: 10px;">Geste Éco-responsable</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">Ne jetez plus. En réparant vos composants, vous luttez activement contre le gaspillage de masse et réduisez le volume des e-déchets polluants.</p>
+        </div>
+        <div class="step-card">
+            <i class="fas fa-award" style="font-size: 2.5rem; color: var(--accent-services); margin-bottom: 15px;"></i>
+            <h3 style="color: #fff; margin-bottom: 10px;">Expertise Qualifiée</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">Toutes nos interventions sont exécutées par un technicien hautement qualifié sous binoculaire avec des composants de haute qualité.</p>
+        </div>
+    </div>
+</section>
+
+<div class="main-sections">
+
+  <div class="section-card" id="services">
+    <h2>Réparations proposées</h2>
+    <p>Découvrez nos prestations de réparation et de tropicalisation.</p>
+    <div class="dropdown">
+      <button class="dropdown-toggle">Voir nos prestations ▾</button>
+      <ul class="theme-list dropdown-menu">
+        <li><a href="pages/reparation-tropicalisation.html">Tropicalisation de carte</a></li>
+        <li><a href="pages/reparation-portail.html">Réparation carte de portail</a></li>
+        <li><a href="pages/reparation-hifi.html">Réparation carte de chaîne hi-fi</a></li>
+        <li><a href="pages/reparation-ordinateur.html">Réparation carte d'ordinateur</a></li>
+        <li><a href="pages/reparation-electromenager.html">Réparation carte de robot électroménager</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-card" id="blog">
+    <h2>Blog & Avis Clients</h2>
+    <div class="rating-box">
+        <span class="rating-average" id="avg-note">--</span><span class="rating-max">/5</span>
+        <div class="stars" id="stars-container">☆☆☆☆☆</div>
+        <p class="rating-count" id="rating-count-text">Calcul de la moyenne en cours...</p>
+    </div>
+    <div class="dropdown">
+      <button class="dropdown-toggle">Voir le Blog ▾</button>
+      <div class="dropdown-menu" style="width: 100%;">
+         <div id="blog-prestations-list" style="max-height: 300px; overflow-y: auto; padding: 5px;"></div>
+         <ul class="theme-list" style="margin-top: 10px;">
+           <li><a href="pages/avis-clients.html" style="background: var(--blue-light);">Lire ou Laisser un avis</a></li>
+         </ul>
+      </div>
+    </div>
+    <a href="pages/espace-pro.html" class="admin-link">Espace professionnel</a>
+  </div>
+
+  <div class="section-card" id="formation">
+    <h2>Formations en ligne</h2>
+    <p>Apprenez à réparer vos cartes électroniques à votre rythme.</p>
+    <div class="dropdown">
+      <button class="dropdown-toggle">Voir nos formations ▾</button>
+      <ul class="theme-list dropdown-menu">
+        <li><a href="pages/formation-basique.html">Formation Basique - Les fondamentaux</a></li>
+        <li><a href="pages/paiement-formation.html">Payer la formation</a></li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<section class="page-content" id="processus" style="max-width: 1100px; margin: 60px auto; padding: 0 20px;">
+    <h2 style="color: #fff; text-align: center; margin-bottom: 10px; font-size: 1.8rem;">Comment faire réparer votre carte ?</h2>
+    <p style="color: var(--text-muted); text-align: center; margin-bottom: 40px;">Un processus simple, transparent et sécurisé pour toute la France.</p>
+    
+    <div class="grid-3">
+        <div class="step-card">
+            <div class="step-number">1</div>
+            <h4 style="color: var(--teal-light); margin-bottom: 10px; font-size: 1.1rem;">Demande en ligne</h4>
+            <p style="color: var(--text-light); font-size: 0.9rem;">Remplissez le formulaire de contact en bas de page en joignant des photos claires de votre carte.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-number">2</div>
+            <h4 style="color: var(--teal-light); margin-bottom: 10px; font-size: 1.1rem;">Estimation sous 24h</h4>
+            <p style="color: var(--text-light); font-size: 0.9rem;">Notre technicien analyse les visuels et vous renvoie une première estimation budgétaire par e-mail.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-number">3</div>
+            <h4 style="color: var(--teal-light); margin-bottom: 10px; font-size: 1.1rem;">Envoi ou Dépôt</h4>
+            <p style="color: var(--text-light); font-size: 0.9rem;">Expédiez votre carte bien protégée par colis (ou déposez-la directement à notre atelier de St Mathieu).</p>
+        </div>
+        <div class="step-card">
+            <div class="step-number">4</div>
+            <h4 style="color: var(--teal-light); margin-bottom: 10px; font-size: 1.1rem;">Réparation & Retour</h4>
+            <p style="color: var(--text-light); font-size: 0.9rem;">Nous réparons et testons sur banc d'essai. Vous réglez la facture puis nous vous renvoyons la carte.</p>
+        </div>
+    </div>
+</section>
+
+<section class="page-content" id="faq" style="max-width: 800px; margin: 60px auto; padding: 0 20px;">
+    <h2 style="color: #fff; text-align: center; margin-bottom: 30px; font-size: 1.8rem;">Questions Fréquentes (FAQ)</h2>
+    
+    <div class="faq-item">
+        <div class="faq-question">Quelles marques d'automatismes et de matériel prenez-vous en charge ? <i class="fas fa-chevron-down faq-toggle-icon"></i></div>
+        <div class="faq-answer">Nous intervenons sur l'ensemble des grandes marques industrielles et grand public du marché (Came, Somfy, Nice, Faac, Bft, Cardin, Roger Technology...). De manière générale, nous pouvons analyser, diagnostiquer et travailler sur n'importe quel circuit imprimé contenant des composants discrets ou de surface, peu importe sa provenance.</div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">Que se passe-t-il si la carte n'est pas réparable ? <i class="fas fa-chevron-down faq-toggle-icon"></i></div>
+        <div class="faq-answer">Dans le cas où un composant vital et irremplaçable (comme le microcontrôleur principal préprogrammé par le constructeur) est définitivement détruit ou brûlé, la carte sera déclarée non réparable. Si cette situation se produit, nous ne facturons pas le temps lié à la main d'œuvre de réparation. Seuls les frais liés au diagnostic initial en laboratoire et les frais de réexpédition postale restent à votre charge si vous désirez récupérer votre matériel.</div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">Combien de temps prend l'intervention à l'atelier ? <i class="fas fa-chevron-down faq-toggle-icon"></i></div>
+        <div class="faq-answer">Le délai d'immobilisation moyen constaté en laboratoire est compris entre 3 et 5 jours ouvrés après la réception de votre colis ou le dépôt à l'atelier. Ce délai comprend la phase de recherche de panne, le dessoudage/soudage des nouveaux composants et les tests de validation sur banc d'essai. Ce temps peut être prolongé si un composant spécifique doit faire l'objet d'une commande d'approvisionnement rare.</div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">Proposez-vous une garantie sur vos réparations ? <i class="fas fa-chevron-down faq-toggle-icon"></i></div>
+        <div class="faq-answer">Oui, l'ensemble de nos réparations et les composants électroniques neufs que nous implantons sur vos circuits imprimés font l'objet d'une garantie de suivi de l'atelier. Cette assurance couvre les éventuels défauts liés aux composants remplacés ou aux soudures effectuées, vous offrant ainsi une sérénité totale quant à la durabilité et la remise en service de votre équipement.</div>
+    </div>
+</section>
+
+<section class="contact-form-section" id="devis-contact">
+    <div class="form-container">
+        <h2>Demande de Devis & Contact</h2>
+        <p>Décrivez votre panne. Un technicien vous répondra sous 24h/48h.</p>
+        
+        <form action="#" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="name">Nom / Entreprise :</label>
+                <input type="text" id="name" name="name" required placeholder="Votre nom ou nom d'entreprise">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Adresse Email :</label>
+                <input type="email" id="email" name="email" required placeholder="exemple@domaine.com">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Téléphone (Optionnel) :</label>
+                <input type="tel" id="phone" name="phone" placeholder="06 00 00 00 00">
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Type de matériel :</label>
+                <select id="subject" name="subject">
+                    <option value="tropicalisation">Tropicalisation de carte</option>
+                    <option value="portail">Carte de portail</option>
+                    <option value="hifi">Chaîne Hi-Fi / Audio</option>
+                    <option value="ordinateur">Carte d'ordinateur</option>
+                    <option value="electromenager">Robot électroménager</option>
+                    <option value="autre">Autre composant électronique</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Description de la panne / Demande :</label>
+                <textarea id="message" name="message" rows="5" required placeholder="Précisez les symptômes de la panne..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="file">Photo de la carte électronique (Recommandé) :</label>
+                <input type="file" id="file" name="file" accept="image/*">
+            </div>
+
+            <button type="submit" class="submit-form-btn">Envoyer ma demande de devis</button>
+        </form>
+    </div>
+</section>
+
+<a href="https://wa.me/33600000000?text=Bonjour%20Atelier%20Robopic,%20je%20souhaiterais%20avoir%20des%20renseignements%20pour%20une%20réparation..." class="whatsapp-float" target="_blank" rel="noopener noreferrer" title="Nous contacter sur WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<footer>
+  <div class="footer-coords">
+    <p><strong>Robopic</strong></p>
+    <p>26 rue de la Pierre Plantée</p>
+    <p>34270 St Mathieu de Tréviers</p>
+    <p>FRANCE</p>
+    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 5px;">SIRET 904 334 588 00012</p>
+    
+    <div class="footer-socials">
+        <a href="https://www.instagram.com/robopic_fr" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-instagram"></i> Instagram
+        </a>
+        <a href="https://www.tiktok.com/@robopic_fr" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-tiktok"></i> TikTok
+        </a>
+        <a href="https://www.linkedin.com/company/atelier-robopic" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-linkedin"></i> LinkedIn
+        </a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

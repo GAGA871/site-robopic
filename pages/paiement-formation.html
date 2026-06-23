@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paiement Formation - Robopic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <script src="https://www.paypal.com/sdk/js?client-id=VOTRE_LOG-IN_CLIENT_ID_PAYPAL&currency=EUR"></script>
+
+    <style>
+        .pay-box {
+            max-width: 550px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(79, 209, 197, 0.2);
+            padding: 40px 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        .stripe-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            background: linear-gradient(135deg, #635bff, #0a85ea);
+            color: #fff;
+            padding: 14px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            margin-bottom: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .stripe-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(99, 91, 255, 0.4);
+        }
+        .separator {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 25px 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .separator::before, .separator::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .separator:not(:empty)::before { margin-right: .5em; }
+        .separator:not(:empty)::after { margin-left: .5em; }
+    </style>
+</head>
+<body>
+
+<header>
+  <a href="../index.html" class="logo">Robopic</a>
+  <nav>
+    <ul>
+      <li><a href="../index.html#accueil">Accueil</a></li>
+      <li><a href="../index.html#services">Services</a></li>
+      <li><a href="../index.html#blog">Blog</a></li>
+      <li><a href="../index.html#formation">Formations</a></li>
+      <li><a href="../index.html#devis-contact">Contact & Devis</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="page-content" style="padding-top: 120px; padding-left: 20px; padding-right: 20px;">
+    
+    <div style="max-width: 550px; margin: 0 auto; text-align: left;">
+        <a href="../index.html#formation" class="retour">◄ Retour aux formations</a>
+    </div>
+    
+    <div class="pay-box">
+        <h1 style="color: var(--teal-light); font-size: 1.7rem; margin-bottom: 10px;">Finalisez votre commande</h1>
+        <p style="color: #fff; font-weight: bold; margin-bottom: 5px;">Formation Basique : Les fondamentaux de la réparation</p>
+        
+        <div style="font-size: 2.2rem; color: #fff; font-weight: bold; margin: 25px 0;">
+            99,00 € <span style="font-size: 1rem; color: var(--text-muted); font-weight: normal;">TTC</span>
+        </div>
+
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 30px; line-height: 1.4;">
+            <i class="fas fa-lock" style="color: var(--teal-light); margin-right: 5px;"></i> 
+            Paiement crypté SSL 256-bits. Vos données bancaires restent totalement introuvables et sécurisées.
+        </p>
+
+        <a href="https://buy.stripe.com/votre_lien_de_paiement_stripe_ici" target="_blank" rel="noopener noreferrer" class="stripe-btn">
+            <i class="form-icon fas fa-credit-card"></i> Payer par Carte Bancaire
+        </a>
+
+        <div class="separator">OU PAYER VIA PAYPAL</div>
+
+        <div id="paypal-button-container"></div>
+    </div>
+</main>
+
+<script src="../js/script.js"></script>
+
+<script>
+    // Vérification que le script PayPal est bien chargé pour éviter les erreurs de code
+    if (typeof paypal !== 'undefined') {
+        paypal.Buttons({
+            // Style visuel des boutons PayPal
+            style: {
+                layout: 'vertical',
+                color:  'gold',
+                shape:  'rect',
+                label:  'paypal'
+            },
+            // Configuration du montant du panier
+            createOrder: function(data, actions) {
+                return actions.order.create({
+                    purchase_units: [{
+                        amount: {
+                            value: '99.00' // Prix exact affiché
+                        },
+                        description: 'Accès Formation Basique Électronique - Robopic'
+                    }]
+                });
+            },
+            // Traitement après validation du paiement par le client
+            onApprove: function(data, actions) {
+                return actions.order.capture().then(function(details) {
+                    alert('Merci pour votre confiance, ' + details.payer.name.given_name + ' ! Votre paiement a été validé avec succès. Un e-mail d\'accès vous a été envoyé.');
+                    // Redirection vers la page finale de succès ou directement à la formation
+                    window.location.href = "formation-basique.html?pay=success";
+                });
+            },
+            // Gestion des erreurs d'annulation ou d'échec de carte
+            onError: function(err) {
+                console.error('Erreur PayPal :', err);
+                alert('La transaction a échoué ou a été annulée. Veuillez vérifier vos soldes ou essayer via l\'option Carte Bancaire.');
+            }
+        }).render('#paypal-button-container'); // Injecte les boutons PayPal dans la boîte
+    }
+</script>
+</body>
+</html>

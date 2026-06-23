@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Professionnel - Robopic</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header>
+  <a href="../index.html" class="logo">Robopic</a>
+  <nav>
+    <ul>
+      <li><a href="../index.html#accueil">Accueil</a></li>
+      <li><a href="../index.html#services">Services</a></li>
+      <li><a href="../index.html#blog">Blog</a></li>
+      <li><a href="../index.html#formation">Formations</a></li>
+      <li><a href="../index.html#devis-contact">Contact & Devis</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="page-content" style="padding-top: 100px;">
+    
+    <div class="login-box" id="login-section">
+        <h2>Connexion Espace Pro</h2>
+        <div id="hint-container"></div>
+        
+        <input type="password" id="pro-password" placeholder="Entrez le mot de passe de l'atelier">
+        <button onclick="checkProPassword()">Se connecter</button>
+        <div id="login-error-msg" class="login-error" style="display:none; color:#ff8a7a; margin-top:10px;">Mot de passe incorrect</div>
+    </div>
+
+    <div id="dashboard-section" style="display: none; max-width: 650px; margin: 0 auto;">
+        
+        <div class="login-box" style="max-width: 100%; margin-bottom: 2rem;">
+            <h2>✍️ Publier une nouvelle prestation</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">Remplissez les détails pour l'afficher sur le Blog de l'accueil.</p>
+            
+            <div style="text-align: left; margin-bottom: 15px;">
+                <label style="display:block; margin-bottom:5px; font-size:0.9rem;">Titre de la prestation :</label>
+                <input type="text" id="presta-title" placeholder="Ex: Réparation carte de puissance lave-linge">
+            </div>
+
+            <div style="text-align: left; margin-bottom: 15px;">
+                <label style="display:block; margin-bottom:5px; font-size:0.9rem;">Date :</label>
+                <input type="text" id="presta-date" placeholder="Ex: 16 Juin 2026">
+            </div>
+
+            <div style="text-align: left; margin-bottom: 20px;">
+                <label style="display:block; margin-bottom:5px; font-size:0.9rem;">Description :</label>
+                <textarea id="presta-desc" rows="4" style="width:100%; padding:0.8rem; border-radius:8px; border:1px solid rgba(79, 209, 197, 0.3); background:var(--bg-dark); color:var(--text-light); font-size:1rem; font-family:inherit;" placeholder="Détaillez la réparation..."></textarea>
+            </div>
+
+            <button onclick="addPrestation()" style="background: linear-gradient(135deg, var(--teal), var(--blue));">Publier sur le site</button>
+            <div id="presta-success-msg" style="color: var(--teal-light); display:none; margin-top:10px; font-size:0.9rem;">Prestation publiée avec succès !</div>
+        </div>
+
+        <div class="login-box" style="max-width: 100%; margin-bottom: 2rem;">
+            <h2>📋 Prestations actuellement en ligne</h2>
+            <div id="admin-presta-list" style="margin-top: 20px; text-align: left;"></div>
+        </div>
+
+        <div class="login-box" style="max-width: 100%;">
+            <h2>⚙️ Sécurité : Configurer le mot de passe</h2>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 15px;">Définissez votre clé d'atelier unique.</p>
+            
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+                <label style="display:block; text-align:left; font-size:0.85rem; margin: 10px 0 5px 0;">Nouveau mot de passe :</label>
+                <input type="password" id="new-password" placeholder="Saisissez le nouveau mot de passe">
+                
+                <label style="display:block; text-align:left; font-size:0.85rem; margin: 5px 0 5px 0;">Confirmer le mot de passe :</label>
+                <input type="password" id="confirm-password" placeholder="Confirmez le mot de passe">
+                
+                <button onclick="updateProPassword()" style="background: linear-gradient(135deg, var(--accent-services), var(--accent-services-2)); font-weight: bold;">Enregistrer le mot de passe</button>
+                
+                <div id="password-success-msg" style="color: var(--teal-light); display:none; font-size:0.9rem; margin-top:10px;">✓ Nouveau mot de passe enregistré !</div>
+                <div id="password-error-msg" style="color: #ff8a7a; display:none; font-size:0.9rem; margin-top:10px;">Erreur de saisie.</div>
+            </div>
+
+            <button onclick="logoutPro()" style="margin-top: 30px; background: #444; color: #fff;">Se déconnecter</button>
+        </div>
+
+    </div>
+
+</main>
+
+<script src="../js/script.js"></script>
+<script>
+    if(sessionStorage.getItem('pro_logged_in') === 'true') {
+        document.getElementById('login-section').style.display = 'none';
+        document.getElementById('dashboard-section').style.display = 'block';
+        renderAdminPrestations();
+    } else {
+        document.getElementById('login-section').style.display = 'block';
+        document.getElementById('dashboard-section').style.display = 'none';
+    }
+    updateDefaultPasswordHint();
+</script>
+</body>
+</html>

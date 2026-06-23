@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avis clients - Robopic</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">Robopic</div>
+    <nav><ul><li><a href="../index.html">Accueil</a></li></ul></nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-overlay">
+      <h1>Avis clients</h1>
+      <p>Laissez votre avis sur nos réparations.</p>
+    </div>
+  </section>
+
+  <section class="main-sections">
+    <div class="section-card">
+      <div class="rating-summary">
+        Note moyenne : <strong><span id="average-rating">0.0</span>/5</strong><br>
+        Total avis : <strong><span id="reviews-count">0</span></strong>
+      </div>
+
+      <form id="review-form">
+        <input id="review-name" class="form-control" type="text" placeholder="Votre nom" required>
+
+        <fieldset style="border:0; margin-bottom:1rem;">
+          <legend>Votre note</legend>
+          <label><input type="radio" name="rating" value="1" required> 1</label>
+          <label><input type="radio" name="rating" value="2"> 2</label>
+          <label><input type="radio" name="rating" value="3"> 3</label>
+          <label><input type="radio" name="rating" value="4"> 4</label>
+          <label><input type="radio" name="rating" value="5"> 5</label>
+        </fieldset>
+
+        <textarea id="review-comment" class="form-control" rows="5" placeholder="Votre avis" required></textarea>
+        <button class="dropdown-toggle" type="submit">Envoyer l’avis</button>
+      </form>
+
+      <div id="reviews-list"></div>
+    </div>
+  </section>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>
